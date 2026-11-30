@@ -2,3 +2,4 @@
 .idea
 *.pdf
 .obsidian/
+.env
