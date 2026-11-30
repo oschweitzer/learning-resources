@@ -5,6 +5,7 @@ The repository is organised by subject. Each subject lives in its own folder.
 ```text
 web-development/   JavaScript, TypeScript, Node.js, Angular, NestJS, React, GraphQL lessons
 aws/saa-c03/       AWS Solutions Architect Associate notes, comparisons and Anki deck
+azure/             Azure core services, AWS to Azure mapping, AZ-900 and AZ-104 study plans and Anki decks
 claude/            Claude API notes, comparisons and Anki deck (Anthropic Academy)
 anki-guide.md      How to set up and import the Anki decks (shared by every subject)
 ```
@@ -22,6 +23,9 @@ anki-guide.md      How to set up and import the Anki decks (shared by every subj
 ## Cloud
 
 - [AWS Solutions Architect Associate (SAA-C03)](aws/saa-c03/README.md), Obsidian notes and [Anki cards](aws/saa-c03/anki/README.md)
+- [Azure](azure/README.md), core services and an AWS to Azure mapping
+- [Azure Fundamentals (AZ-900)](azure/az-900/README.md), study plan and [Anki cards](azure/az-900/anki/README.md)
+- [Azure Administrator (AZ-104)](azure/az-104/README.md), study plan and [Anki cards](azure/az-104/anki/README.md)
 
 ## AI
 
