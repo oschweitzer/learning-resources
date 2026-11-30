@@ -5,6 +5,8 @@ Every subject with flashcards keeps its deck in its own `anki/` folder, as a TSV
 | Subject | Deck file | Anki deck |
 | --- | --- | --- |
 | AWS Solutions Architect Associate | [`aws/saa-c03/anki/aws-saa-c03.tsv`](aws/saa-c03/anki/aws-saa-c03.tsv) | `AWS::SAA-C03` |
+| Azure Administrator (AZ-104) | [`azure/az-104/anki/azure-az-104.tsv`](azure/az-104/anki/azure-az-104.tsv) | `Azure::AZ-104` |
+| Azure Fundamentals (AZ-900) | [`azure/az-900/anki/azure-az-900.tsv`](azure/az-900/anki/azure-az-900.tsv) | `Azure::AZ-900` |
 | Claude API (Anthropic Academy) | [`claude/building-with-the-claude-api/anki/claude-api.tsv`](claude/building-with-the-claude-api/anki/claude-api.tsv) | `Claude::API` |
 
 All decks share the same format, so the setup below is done once.
