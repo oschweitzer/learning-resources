@@ -1,17 +1,37 @@
 # List of learning resources
 
-## Lessons
+The repository is organised by subject. Each subject lives in its own folder.
 
-- [JavaScript](javascript_lesson.md)
-- [TypeScript](typescript_lesson.md)
-- [Nodejs](nodejs_lesson.md)
-- [Angular](angular_lesson.md)
-- [Nestjs](nestjs_lesson.md)
-- [React](react_lesson.md)
-- [GraphQL](graphql-lesson.md)
-- [AWS Solutions Architect Associate (SAA-C03)](aws/saa-c03/README.md) - Obsidian notes and [Anki cards](anki/README.md)
+```text
+web-development/   JavaScript, TypeScript, Node.js, Angular, NestJS, React, GraphQL lessons
+aws/saa-c03/       AWS Solutions Architect Associate notes, comparisons and Anki deck
+claude/            Claude API notes, comparisons and Anki deck (Anthropic Academy)
+anki-guide.md      How to set up and import the Anki decks (shared by every subject)
+```
 
-## External resources
+## Web development
+
+- [JavaScript](web-development/javascript/javascript_lesson.md)
+- [TypeScript](web-development/typescript/typescript_lesson.md)
+- [Node.js](web-development/nodejs/nodejs_lesson.md)
+- [Angular](web-development/angular/angular_lesson.md)
+- [NestJS](web-development/nestjs/nestjs_lesson.md)
+- [React](web-development/react/react_lesson.md)
+- [GraphQL](web-development/graphql/graphql_lesson.md)
+
+## Cloud
+
+- [AWS Solutions Architect Associate (SAA-C03)](aws/saa-c03/README.md), Obsidian notes and [Anki cards](aws/saa-c03/anki/README.md)
+
+## AI
+
+- [Building with the Claude API](claude/building-with-the-claude-api/README.md), Obsidian notes from the Anthropic Academy course and [Anki cards](claude/building-with-the-claude-api/anki/README.md)
+
+## Flashcards
+
+- [Anki guide](anki-guide.md): one-time note type setup and import steps for every deck.
+
+## External resources (web development)
 
 ### JavaScript
 

@@ -169,7 +169,7 @@ In Obsidian, filter by tag: `#secure`, `#resilient`, `#performant`, `#cost`.
 - [[journal-erreurs]]: log every quiz mistake.
 - [[quiz-hebdo]]: weekly mock quiz template.
 - [[TODO-lacunes]]: notions missing from Notion or sections left empty.
-- Anki cards: [`anki/aws-saa-c03.tsv`](../../anki/aws-saa-c03.tsv) (see [`anki/README.md`](../../anki/README.md)).
+- Anki cards: [`anki/aws-saa-c03.tsv`](anki/aws-saa-c03.tsv) (see [`anki/README.md`](anki/README.md) and the shared [Anki guide](../../anki-guide.md)).
 
 ## Revision plan (proposal)
 
