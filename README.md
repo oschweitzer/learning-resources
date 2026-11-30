@@ -7,6 +7,7 @@ web-development/   JavaScript, TypeScript, Node.js, Angular, NestJS, React, Grap
 aws/saa-c03/       AWS Solutions Architect Associate notes, comparisons and Anki deck
 azure/             Azure core services, AWS to Azure mapping, AZ-900 and AZ-104 study plans and Anki decks
 claude/            Claude API notes, comparisons and Anki deck (Anthropic Academy)
+java/              Java course for TypeScript developers, exercises, Spring Boot project and Anki deck
 anki-guide.md      How to set up and import the Anki decks (shared by every subject)
 ```
 
@@ -19,6 +20,10 @@ anki-guide.md      How to set up and import the Anki decks (shared by every subj
 - [NestJS](web-development/nestjs/nestjs_lesson.md)
 - [React](web-development/react/react_lesson.md)
 - [GraphQL](web-development/graphql/graphql_lesson.md)
+
+## Java
+
+- [Java for TypeScript developers](java/course.md), modern Java (JDK 25) and Spring Boot 4, with [exercises](java/exercises/README.md), a [Spring Boot project](java/spring-boot-demo/EXERCISE.md) and [Anki cards](java/anki/README.md)
 
 ## Cloud
 

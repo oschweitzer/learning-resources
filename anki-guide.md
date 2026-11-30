@@ -8,6 +8,7 @@ Every subject with flashcards keeps its deck in its own `anki/` folder, as a TSV
 | Azure Administrator (AZ-104) | [`azure/az-104/anki/azure-az-104.tsv`](azure/az-104/anki/azure-az-104.tsv) | `Azure::AZ-104` |
 | Azure Fundamentals (AZ-900) | [`azure/az-900/anki/azure-az-900.tsv`](azure/az-900/anki/azure-az-900.tsv) | `Azure::AZ-900` |
 | Claude API (Anthropic Academy) | [`claude/building-with-the-claude-api/anki/claude-api.tsv`](claude/building-with-the-claude-api/anki/claude-api.tsv) | `Claude::API` |
+| Java (JDK 25 and Spring Boot 4) | [`java/anki/java.tsv`](java/anki/java.tsv) | `Java::Core` |
 
 All decks share the same format, so the setup below is done once.
 
