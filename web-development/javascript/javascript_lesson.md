@@ -181,6 +181,8 @@ and execution phase, it gets popped off the Execution Stack.
 
 ![Execution stack](images/execution_stack.png)
 
+*Screenshot of Tyler McGinnis's JavaScript Visualizer, from his article [The Ultimate Guide to Execution Contexts, Hoisting, Scopes, and Closures in JavaScript](https://dev.to/tylermcginnis/the-ultimate-guide-to-execution-contexts-hoisting-scopes-and-closures-in-javascript-4bih). This image is not covered by the repository licence.*
+
 ### Outer environments
 
 Outer environments are references to an execution environment based on the
