@@ -1,0 +1,199 @@
+#separator:tab
+#html:false
+#guid column:1
+#notetype column:2
+#deck column:3
+#tags column:6
+e89a4e1584e49369	Basic (with Why)	Java::Core	What does javac produce, and what runs it?	Bytecode in .class files, run by the JVM, which interprets it and JIT-compiles hot methods to machine code.	java toolchain	Unlike tsc, the output still carries real types, checked again at runtime.
+1c16f5979afb6fae	Basic (with Why)	Java::Core	Which JDK versions are LTS, and how often does a feature release ship?	A feature release every six months (March and September). LTS every two years: 17, 21, 25.	java toolchain	Use the latest LTS unless a project pins another version.
+da85f97acad10842	Basic (with Why)	Java::Core	How do you run a single Java source file without compiling it first?	java Hello.java (the source launcher compiles in memory).	java toolchain	The equivalent of ts-node for quick scripts and exercises.
+8654a6fdbb18aeb9	Basic (with Why)	Java::Core	What is jshell?	The Java REPL, shipped with the JDK.	java toolchain	Use it to try an expression or an API before writing a file.
+b1af685cf05cf186	Basic (with Why)	Java::Core	What is a compact source file (JDK 25)?	A .java file with a top-level void main() and no class declaration, run with java File.java.	java toolchain	Handy for scripts. Real projects still use public static void main(String[] args).
+5821a3e5ba0778f6	Basic (with Why)	Java::Core	Rule linking a public class to its file name?	A public top-level class Foo must be in Foo.java, one public top-level type per file.	java toolchain	The compiler enforces it.
+a5a9504ed928c008	Basic (with Why)	Java::Core	How does a Java package map to the file system?	package com.acme.billing means the file lives under com/acme/billing/.	java toolchain	Package names are reversed domain names in lower case.
+24af3e1d1b1fe970	Basic (with Why)	Java::Core	Which package is imported automatically?	java.lang (String, Integer, Math, System, Object...).	java toolchain	Everything else needs an import.
+0c42ccc673280c1d	Basic (with Why)	Java::Core	What is a JAR?	A zip of .class files and resources with a manifest, the unit you ship and depend on.	java toolchain	The Java counterpart of a published npm package or a bundle.
+202514e6da9cdbf4	Basic (with Why)	Java::Core	Where does Maven store downloaded dependencies?	In one shared local cache, ~/.m2/repository, not per project.	java toolchain	No node_modules folder in each project.
+84ec557f1a80b686	Cloze	Java::Core	Naming: classes use {{c1::PascalCase}}, methods and variables {{c2::camelCase}}, constants {{c3::UPPER_SNAKE}}, packages {{c4::lower case}}.	No I prefix on interfaces.	java toolchain	
+6cb8d088ae7d4307	Basic (with Why)	Java::Core	Name the eight primitive types.	byte, short, int, long, float, double, char, boolean.	java syntax	Primitives are not objects and can never be null.
+a8f2a0c5da2a8977	Basic (with Why)	Java::Core	Why can you not write List<int>?	Type arguments must be reference types. Use the wrapper List<Integer>.	java syntax	Generics only work with objects. Autoboxing converts int to Integer for you.
+86b80db5936e671b	Basic (with Why)	Java::Core	Integer a = 1000, b = 1000. What is a == b?	false. == compares references of two different Integer objects. Use a.equals(b).	java syntax	Integer caches -128 to 127, so == seems to work on small values and breaks later.
+637f780a27c34175	Basic (with Why)	Java::Core	What happens when you unbox a null Integer into an int?	NullPointerException.	java syntax	Classic with map.get(key) on a missing key assigned to an int.
+62e96cf9beea8cfb	Basic (with Why)	Java::Core	What is 7 / 2 in Java?	3. Integer division truncates towards zero.	java syntax	Write 7 / 2.0 to get 3.5.
+1c580ad9553b68e6	Basic (with Why)	Java::Core	What is Integer.MAX_VALUE + 1?	-2147483648. int overflow wraps silently.	java syntax	Use long, or Math.addExact to get an ArithmeticException instead.
+9af30fa9045e92bc	Basic (with Why)	Java::Core	What does 1 / 0 do with ints? And 1.0 / 0?	ArithmeticException for ints. Infinity for doubles.	java syntax	Integers have no Infinity value.
+32ba5c6895a49676	Basic (with Why)	Java::Core	Which type for money amounts?	BigDecimal built from a String, or a long holding cents. Never double.	java syntax	double has the same 0.1 + 0.2 rounding problem as JS.
+a279c0fa4de747da	Basic (with Why)	Java::Core	Where can var be used?	Only for local variables with an initialiser.	java syntax	Fields, parameters and return types always state their type.
+6ec0fb8e25c37191	Basic (with Why)	Java::Core	What does final on a local variable or field prevent?	Reassignment of the variable, not mutation of the object it points to.	java syntax	Same semantics as const in JS.
+f535c829d27e13ab	Basic (with Why)	Java::Core	How do you compare two strings for equal content?	a.equals(b), or "literal".equals(s) which is null-safe.	java syntax	== compares references and only works by accident through interning.
+fd6d92acc5c67e05	Basic (with Why)	Java::Core	Why use StringBuilder in a loop?	Strings are immutable, so += in a loop creates a new string at each iteration.	java syntax	Also consider String.join or Collectors.joining.
+c8a772ee5bfc6d17	Basic (with Why)	Java::Core	Does Java have string interpolation?	No. Use +, "%s".formatted(x) or String.format.	java syntax	String templates were previewed in JDK 21 and 22, then withdrawn.
+01eca30dbbf717f3	Basic (with Why)	Java::Core	What is a text block?	A multi-line string between triple quotes """ whose common indentation is stripped.	java syntax	Handy for JSON, SQL and HTML in code.
+f1a8dde32ba8e3bf	Basic (with Why)	Java::Core	What is the difference between 'a' and "a"?	'a' is a char (one UTF-16 code unit), "a" is a String.	java syntax	They are different types and not interchangeable.
+2dc3839d3ca0ddc6	Basic (with Why)	Java::Core	How do you get an array's length, and how do you print it?	arr.length (a field). Arrays.toString(arr) to print.	java syntax	Printing the array itself shows something like [I@1b6d3586.
+275fde2f068b849b	Basic (with Why)	Java::Core	Does if (list.size()) compile?	No. Conditions must be boolean, there is no truthiness.	java syntax	Write if (!list.isEmpty()).
+e85fac6a24a1f78b	Basic (with Why)	Java::Core	How does a block return a value from an arrow case in a switch expression?	With yield.	java syntax	case X -> { log(); yield "value"; }
+86b00039898a8fcb	Basic (with Why)	Java::Core	Do arrow cases (case X ->) fall through?	No. Only the old colon form (case X:) falls through without break.	java syntax	Prefer the arrow form.
+95963475d5f7be94	Basic (with Why)	Java::Core	What replaces x || 'default' for a null value?	Objects.requireNonNullElse(x, "default"), or Optional.ofNullable(x).orElse(...).	java syntax	|| only accepts booleans in Java.
+2a00652a5f0830fb	Cloze	Java::Core	The Java for...of loop is written {{c1::for (String s : list)}}.	There is no for...in.	java syntax	
+94a3176c85902b10	Basic (with Why)	Java::Core	What does (int) 3.9 give?	3. Narrowing casts truncate and must be explicit.	java syntax	Widening (int to long or double) is implicit.
+d1f1f7af87393def	Basic (with Why)	Java::Core	What visibility does a member with no modifier have?	Package-private: visible only inside the same package.	java oop	The opposite of TS, where no modifier means public.
+1bced6bb9b77d2f2	Basic (with Why)	Java::Core	Order the access modifiers from most to least visible.	public, protected, package-private (none), private.	java oop	protected also includes the same package.
+b39e04571b1d68f7	Basic (with Why)	Java::Core	How does Java replace optional or default parameters?	Method overloading (same name, different parameter types), or a builder for many options.	java oop	Overloads are resolved at compile time.
+08d445fde0f8b52c	Basic (with Why)	Java::Core	Is Java typing structural or nominal?	Nominal. A class is of an interface type only if it declares implements.	java oop	Two interfaces with identical methods are unrelated types.
+babb23b7eb870aa6	Basic (with Why)	Java::Core	Why always write @Override?	It turns a misspelled or wrongly typed override into a compile error.	java oop	Without it you silently create a new method.
+479d1bf63a4947d6	Basic (with Why)	Java::Core	What can an interface contain?	Abstract methods, default methods, static methods, private methods and constants. No instance state.	java oop	Use an abstract class only when subclasses share state or constructor logic.
+a2f743ca7866821f	Basic (with Why)	Java::Core	What is a functional interface?	An interface with exactly one abstract method, which a lambda can implement.	java oop	Runnable, Comparator, Function, Predicate...
+746a68cfb99d0be6	Basic (with Why)	Java::Core	What is the equals / hashCode contract?	Equal objects must have equal hash codes. Override both, with the same fields.	java oop	HashMap and HashSet find the bucket by hashCode first, then compare with equals.
+bf6ddd03b39f9316	Basic (with Why)	Java::Core	What happens if you override equals but not hashCode?	Hash-based collections misbehave: set.contains(x) can return false for an object in the set.	java oop	The default hashCode is identity-based.
+afd8babbc831ce11	Basic (with Why)	Java::Core	What do the default equals and toString of Object do?	equals compares identity. toString prints ClassName@hash.	java oop	Records generate field-based versions.
+19e50b4d728209e7	Basic (with Why)	Java::Core	What does final mean on a class? On a method?	A final class cannot be extended. A final method cannot be overridden.	java oop	String is a final class.
+496b91e41f944e32	Basic (with Why)	Java::Core	Since JDK 25, what can come before super(...) in a constructor?	Statements that do not use this, such as argument validation.	java oop	Flexible constructor bodies, final in JDK 25.
+55d8ee1dc2bfbd58	Basic (with Why)	Java::Core	Static nested class versus inner class?	A static nested class is independent. An inner class keeps a hidden reference to the enclosing instance.	java oop	Default to static nested. Inner classes can leak memory.
+80c8e5d7de3beb63	Basic (with Why)	Java::Core	Which methods are dynamically dispatched?	All instance methods except private, static and final ones.	java oop	No virtual keyword needed, unlike C#.
+dfc49970ccee2f5d	Basic (with Why)	Java::Core	How do you write a utility class?	A final class with only static methods and a private constructor.	java oop	Java has no top-level functions, so Math, Objects and Collections are classes.
+b1202bc21e941362	Basic (with Why)	Java::Core	What does this(...) do as the first line of a constructor?	Calls another constructor of the same class.	java oop	Used to chain overloaded constructors.
+f18a22030c0a9d84	Basic (with Why)	Java::Core	JavaBeans getter naming convention?	getX() for a property x, isX() for a boolean.	java oop	Jackson and Spring rely on it for classes. Records use x() instead.
+93e1cac97e36eeea	Cloze	Java::Core	A class can {{c1::extend}} one class and {{c2::implement}} any number of interfaces.	Single inheritance of state, multiple inheritance of types.	java oop	
+65300bfe9490d537	Basic (with Why)	Java::Core	What does a record generate?	A canonical constructor, private final fields, accessors, equals, hashCode and toString.	java modern-types	One line replaces a whole value class.
+20a8a17c36f161f8	Basic (with Why)	Java::Core	What is the accessor of record Money(long cents)?	cents(), not getCents().	java modern-types	Records do not follow the JavaBeans convention.
+8e7c63df511bd6fc	Basic (with Why)	Java::Core	What is a compact constructor?	A record constructor without a parameter list, used to validate or normalise the components.	java modern-types	public Money { if (cents < 0) throw ...; }
+436fd0aa10512d6b	Basic (with Why)	Java::Core	Can a record extend a class?	No. It implicitly extends Record. It can implement interfaces.	java modern-types	Records are also implicitly final.
+080a4c0db0a6393f	Basic (with Why)	Java::Core	Is a record with a List component deeply immutable?	No, only shallowly. Copy it with List.copyOf in the compact constructor.	java modern-types	The list itself could otherwise be mutated.
+5e515449bb5b755f	Basic (with Why)	Java::Core	When should you not use a record?	For objects with identity and changing state, such as JPA entities or connections.	java modern-types	Records are for values and DTOs.
+e6833c8fcf8d5381	Basic (with Why)	Java::Core	How do Java enums differ from TS enums?	They are full classes with fields, constructors, methods and interfaces, one singleton per constant.	java modern-types	Compare them with ==.
+1f8df8fa644f7b96	Basic (with Why)	Java::Core	Why not persist an enum's ordinal()?	Reordering or inserting constants changes the ordinal and corrupts stored data.	java modern-types	Persist name() instead.
+55223565cc44fb38	Basic (with Why)	Java::Core	Which collections are specialised for enums?	EnumSet and EnumMap.	java modern-types	Backed by bit vectors and arrays, very fast.
+9616e5242e2eff10	Basic (with Why)	Java::Core	What is the Java equivalent of a TS discriminated union?	A sealed interface whose permitted subtypes are records, consumed with a pattern-matching switch.	java modern-types	The compiler knows every subtype, like TS knows every union member.
+2603864a057270c0	Basic (with Why)	Java::Core	What does sealed ... permits A, B do?	Restricts which types may extend or implement the type.	java modern-types	Subtypes must be final, sealed or non-sealed.
+397fbeaeb3cb28f8	Basic (with Why)	Java::Core	Why does a switch over a sealed type need no default?	The compiler checks it is exhaustive over the permitted subtypes.	java modern-types	Adding a subtype breaks every switch that misses it, like a TS never check.
+64a2e68b04840e81	Basic (with Why)	Java::Core	What does when add to a case label?	A guard condition: case Transfer(var iban) when iban.startsWith("FR") ->.	java modern-types	Order matters: specific cases before general ones.
+7ba32edbe1a10b50	Basic (with Why)	Java::Core	What does a switch on a reference do with null?	Throws NullPointerException, unless there is a case null.	java modern-types	
+351a635ef54e48e2	Basic (with Why)	Java::Core	What is _ in patterns and variables (JDK 22+)?	An unnamed variable or pattern for values you do not use.	java modern-types	case Cash _ ->, catch (Exception _).
+c5f3d29f787a83b7	Basic (with Why)	Java::Core	Write an instanceof check that binds a variable.	if (obj instanceof String s && !s.isEmpty()) { ... }	java modern-types	No cast needed afterwards.
+7027bf769fe330f7	Cloze	Java::Core	Record patterns destructure: {{c1::case Card(String last4) ->}} binds the component last4.	Patterns nest: case Order(Customer(var name, _), var total).	java modern-types	
+e0b8a76ec5e8e3dc	Basic (with Why)	Java::Core	Polymorphic methods or sealed types with switch: when to use which?	Polymorphism when types grow and operations are fixed. Sealed + switch when types are fixed and operations grow.	java modern-types	The second style is called data-oriented programming.
+ea4644488f699a81	Basic (with Why)	Java::Core	What is type erasure?	Generic type arguments are removed after compilation. List<String> is just List at runtime.	java generics	Same idea as TS, the only place where Java types vanish.
+96b5c1c602740b1d	Basic (with Why)	Java::Core	Name three things erasure forbids.	new T(), x instanceof List<String>, overloading f(List<String>) with f(List<Integer>).	java generics	Pass a Class<T> when runtime type information is needed.
+1507073cc8511910	Basic (with Why)	Java::Core	Is List<Dog> a List<Animal>?	No. Generics are invariant.	java generics	Otherwise you could add a Cat to a list of dogs.
+ddd1337b662409b6	Basic (with Why)	Java::Core	What does PECS stand for?	Producer extends, consumer super.	java generics	Read from ? extends T, write to ? super T.
+b6777da5eeee22cc	Basic (with Why)	Java::Core	What can you do with a List<? extends Number>?	Read elements as Number. You cannot add (except null).	java generics	The exact element type is unknown.
+53cb004c7f6b1eaa	Basic (with Why)	Java::Core	What can you do with a List<? super Integer>?	Add Integers. Reading gives only Object.	java generics	It is a consumer.
+aad46755923c5cf7	Basic (with Why)	Java::Core	What is a raw type, and should you use it?	A generic type used without type arguments (List). Never in new code.	java generics	It exists only for pre-generics compatibility and disables type checks.
+580446746b357e7c	Basic (with Why)	Java::Core	Syntax for a type parameter with two bounds?	<T extends Number & Comparable<T>>	java generics	A class bound must come first.
+2fa4d5c0409fe5e0	Basic (with Why)	Java::Core	What is the diamond operator?	<> in new ArrayList<>(), letting the compiler infer the type arguments.	java generics	
+1b4b8eecbea5a255	Basic (with Why)	Java::Core	Are Java arrays covariant?	Yes, and the JVM checks stores at runtime with ArrayStoreException.	java generics	One reason to prefer lists over arrays.
+8cce3f423c0d8031	Cloze	Java::Core	A generic method declares its type parameter before the return type: {{c1::public static <T> T first(List<T> list)}}.		java generics	
+388282c68e4f4f74	Basic (with Why)	Java::Core	Checked versus unchecked exception?	Checked (Exception but not RuntimeException) must be caught or declared with throws. Unchecked (RuntimeException, Error) need not.	java errors	The compiler enforces checked exceptions.
+d17fa13aea9687b2	Basic (with Why)	Java::Core	Which exception for an invalid argument? For a wrong object state?	IllegalArgumentException. IllegalStateException.	java errors	Both unchecked, the standard choices.
+2762021176ab9ae8	Basic (with Why)	Java::Core	Should you catch Error or Throwable?	No. Errors such as OutOfMemoryError are JVM problems.	java errors	Catch Exception only at a boundary like a request handler.
+d96a63c111970bc8	Basic (with Why)	Java::Core	How do you wrap an exception without losing the stack trace?	Pass it as the cause: throw new MyException("msg", e).	java errors	Wrapping IOException in UncheckedIOException is common.
+cde53b402c31b343	Basic (with Why)	Java::Core	What does try-with-resources do?	Closes every AutoCloseable declared in it, in reverse order, even if an exception is thrown.	java errors	Like using in TS 5.2, or a finally you cannot forget.
+13f3cf0568fa138d	Basic (with Why)	Java::Core	If the try body and close() both throw, which exception propagates?	The body's. The close() exception is attached as suppressed.	java errors	Read it with e.getSuppressed().
+9e9c6ab8f1f70579	Basic (with Why)	Java::Core	How do you catch two exception types in one block?	catch (IOException | SQLException e)	java errors	Multi-catch.
+868d81cbbba5ef46	Basic (with Why)	Java::Core	Why do checked exceptions and lambdas mix badly?	Standard functional interfaces declare no checked exceptions, so the lambda must catch or wrap them.	java errors	A plain loop is often simpler there.
+3402f9629de98ebe	Basic (with Why)	Java::Core	Where should Optional be used?	As a return type when no result is a normal outcome.	java errors	Not for fields, parameters or collection elements.
+1e4052ae5d294610	Basic (with Why)	Java::Core	Optional.of versus Optional.ofNullable?	of throws on null. ofNullable returns empty for null.	java errors	
+ac3e923394116a81	Basic (with Why)	Java::Core	orElse versus orElseGet?	orElse always evaluates its argument. orElseGet takes a supplier, called only when empty.	java errors	Use orElseGet when the default is expensive.
+c57e8be190138504	Basic (with Why)	Java::Core	What replaces x?.a?.b ?? 'none'?	Optional.ofNullable(x).map(X::a).map(A::b).orElse("none").	java errors	Or explicit null checks.
+98b6daf1437d43df	Basic (with Why)	Java::Core	Optional map versus flatMap?	flatMap is for a function that itself returns an Optional.	java errors	Same as Stream flatMap or Promise then.
+ba31276934707063	Basic (with Why)	Java::Core	How do you validate a non-null argument in one line?	this.name = Objects.requireNonNull(name, "name");	java errors	Fails fast with a clear message.
+05c20bcb3c09ef44	Basic (with Why)	Java::Core	What should a method returning a collection return when there are no results?	An empty collection, never null.	java errors	Callers can iterate without a null check.
+e8735daff9f31ec0	Basic (with Why)	Java::Core	What is JSpecify?	A standard set of nullness annotations (@Nullable, @NullMarked) checked by IDEs and tools like NullAway.	java errors	javac itself does not enforce them.
+a1893f6b576c1039	Cloze	Java::Core	Only subclasses of {{c1::Throwable}} can be thrown, so throw "error" does not compile.		java errors	
+af46bff2ed41bb59	Basic (with Why)	Java::Core	Default List, Set and Map implementations?	ArrayList, HashSet, HashMap.	java collections	Declare variables with the interface type.
+ff8a20136809c481	Basic (with Why)	Java::Core	Does HashMap keep insertion order?	No. LinkedHashMap does, TreeMap sorts by key.	java collections	JS Map keeps insertion order, so this bites.
+9097bcebe35a425b	Basic (with Why)	Java::Core	What does List.of(...).add(x) do?	Compiles, then throws UnsupportedOperationException.	java collections	Immutability is a runtime property, not a type.
+71484601e419306c	Basic (with Why)	Java::Core	Do List.of and Map.of accept null?	No, they throw NullPointerException.	java collections	
+d8c640d35ea29983	Basic (with Why)	Java::Core	List.copyOf versus Collections.unmodifiableList?	copyOf makes an immutable snapshot. unmodifiableList is a read-only view that still reflects changes to the original.	java collections	
+059a3416880a1efd	Basic (with Why)	Java::Core	What can you do with Arrays.asList(...)?	set elements, but not add or remove: it is fixed-size and backed by the array.	java collections	A legacy trap.
+10d3b9996a36dc95	Basic (with Why)	Java::Core	Count words into a Map in one line.	counts.merge(word, 1, Integer::sum);	java collections	merge inserts or combines atomically per call.
+0882ec4a7b50fc67	Basic (with Why)	Java::Core	Build a multimap (key to list) in one line.	map.computeIfAbsent(key, k -> new ArrayList<>()).add(value);	java collections	
+fe583414f11cf57d	Basic (with Why)	Java::Core	On a List<Integer>, what does list.remove(1) remove?	The element at index 1. Use list.remove(Integer.valueOf(1)) to remove the value.	java collections	Overloading picks remove(int index).
+8c9385a27808592f	Basic (with Why)	Java::Core	What causes ConcurrentModificationException in single-threaded code?	Modifying a collection while iterating over it with for-each.	java collections	Use removeIf or Iterator.remove.
+3a9e225f1be9ea2c	Basic (with Why)	Java::Core	Which class to use as a stack or a queue?	ArrayDeque (push/pop, offer/poll).	java collections	Not the legacy Stack class.
+c47a7b2acb8116e6	Basic (with Why)	Java::Core	Sort people by last name, then first name.	people.sort(Comparator.comparing(Person::lastName).thenComparing(Person::firstName));	java collections	
+07bb65c52e95ee52	Basic (with Why)	Java::Core	Why not write a comparator as (a, b) -> a - b on ints?	It can overflow. Use Integer.compare(a, b).	java collections	
+57f9c19a938b0e01	Basic (with Why)	Java::Core	What do TreeSet and TreeMap use to detect duplicates?	compareTo or the comparator, not equals.	java collections	An inconsistent comparator silently drops elements.
+93d85344d223234e	Basic (with Why)	Java::Core	Which methods did sequenced collections add (JDK 21)?	getFirst, getLast, addFirst, addLast, removeFirst, removeLast, reversed.	java collections	On List, Deque, LinkedHashSet, LinkedHashMap (as firstEntry, etc.).
+3148348e2612aa7f	Basic (with Why)	Java::Core	What does map.get(key) return for a missing key?	null. Use getOrDefault or containsKey.	java collections	Unboxing that null into an int throws.
+5512744a779ebd9f	Basic (with Why)	Java::Core	Which sorted-map methods give range queries?	firstKey, lastKey, headMap, tailMap, subMap, ceilingKey, floorKey (TreeMap).	java collections	No JS built-in equivalent.
+47fd78f1f73c4ae2	Basic (with Why)	Java::Core	What is a lambda in Java, technically?	An instance of a functional interface, chosen by the target type.	java streams	You call it through the interface method: f.apply(x), not f(x).
+bd74e297ad8262fb	Basic (with Why)	Java::Core	Function, Supplier, Consumer, Predicate: signatures?	Function T -> R, Supplier () -> T, Consumer T -> void, Predicate T -> boolean.	java streams	
+8f287a6f76da3261	Basic (with Why)	Java::Core	Which local variables can a lambda capture?	Only effectively final ones (never reassigned).	java streams	count++ inside forEach does not compile.
+49bab02d9e45ea4d	Cloze	Java::Core	Method references: {{c1::Integer::parseInt}} is a static method, {{c2::String::toUpperCase}} calls a method on the argument, {{c3::ArrayList::new}} is a constructor.	System.out::println binds a specific object.	java streams	
+e4fd3ab8c55cefe6	Basic (with Why)	Java::Core	Three differences between a stream and a JS array chain?	Lazy, single-use, and needs a terminal operation to run.	java streams	
+ae4bad13b09887b0	Basic (with Why)	Java::Core	When does a stream pipeline run?	Only when a terminal operation is called (toList, collect, forEach, count...).	java streams	Intermediate operations just build the pipeline.
+72fda2c39fc1e11c	Basic (with Why)	Java::Core	Stream equivalent of arr.find(p)?	stream.filter(p).findFirst(), which returns an Optional.	java streams	
+bc561a0da0f7f79b	Basic (with Why)	Java::Core	Stream equivalent of arr.some and arr.every?	anyMatch and allMatch.	java streams	noneMatch also exists.
+70694545aaeec47b	Basic (with Why)	Java::Core	stream.toList() versus collect(Collectors.toList())?	toList() returns an unmodifiable list. Collectors.toList() gives no guarantee (an ArrayList in practice).	java streams	Prefer toList() unless you need to mutate.
+2e9fd637664222cf	Basic (with Why)	Java::Core	Group users by city and count them.	users.stream().collect(Collectors.groupingBy(User::city, Collectors.counting()))	java streams	Returns Map<String, Long>.
+60dc53b70923bb38	Basic (with Why)	Java::Core	What does Collectors.toMap throw on duplicate keys?	IllegalStateException. Pass a merge function as third argument.	java streams	
+ffbfbb577f9f8055	Basic (with Why)	Java::Core	What does partitioningBy return?	A Map<Boolean, List<T>> with keys true and false.	java streams	
+a9874dfc4194b08d	Basic (with Why)	Java::Core	How do you join strings in a stream?	collect(Collectors.joining(", "))	java streams	
+c4419fb47288b2f7	Basic (with Why)	Java::Core	Why use IntStream instead of Stream<Integer>?	No boxing, plus sum, average, range and rangeClosed.	java streams	mapToInt to enter, boxed() to leave.
+5ad50ca57c472fe7	Basic (with Why)	Java::Core	When should you use parallelStream?	Rarely: large CPU-bound work, measured first.	java streams	It hurts on small or I/O-bound workloads.
+7e359ce4517a3685	Basic (with Why)	Java::Core	What are gatherers (JDK 24)?	Custom intermediate stream operations, used with stream.gather(...).	java streams	Gatherers.windowFixed(3) chunks a stream.
+a7e47d3f3296e20b	Basic (with Why)	Java::Core	When is a plain loop better than a stream?	Complex early exits, checked exceptions, or when the loop is simply clearer.	java streams	
+12e580d4bf728a69	Basic (with Why)	Java::Core	Biggest concurrency difference between Node and the JVM?	The JVM runs many threads in parallel on a shared heap, so shared mutable state can race.	java concurrency	Node runs your JS on one thread.
+5bdd12bc3ceed213	Basic (with Why)	Java::Core	What is a virtual thread?	A lightweight JVM-managed thread that unmounts from its OS carrier thread while blocked on I/O.	java concurrency	Final in JDK 21. Millions are possible.
+95fa67e55af0a276	Basic (with Why)	Java::Core	How do you run one virtual thread per task?	try (var ex = Executors.newVirtualThreadPerTaskExecutor()) { ex.submit(...); }	java concurrency	Never pool virtual threads.
+bce5e9555518ab0b	Basic (with Why)	Java::Core	Virtual threads or a fixed pool for CPU-bound work?	A fixed pool sized to the number of cores.	java concurrency	Virtual threads help with I/O waiting, not computation.
+2feab25b30af892e	Basic (with Why)	Java::Core	What is the Java equivalent of a Promise?	CompletableFuture.	java concurrency	
+293da2fa227ce883	Cloze	Java::Core	CompletableFuture: .then(x => value) is {{c1::thenApply}}, .then(x => promise) is {{c2::thenCompose}}, .catch is {{c3::exceptionally}}, Promise.all is {{c4::allOf}}.	join() waits like await.	java concurrency	
+3d41b712d5905247	Basic (with Why)	Java::Core	Combine the results of two CompletableFutures.	a.thenCombine(b, (x, y) -> ...)	java concurrency	
+05d72cdc7622ef81	Basic (with Why)	Java::Core	Why is count++ on a shared int field broken?	It is read, add, write, and two threads can interleave and lose updates.	java concurrency	Use AtomicInteger.incrementAndGet or LongAdder.
+809ca25eb1f58876	Basic (with Why)	Java::Core	What does volatile guarantee?	Visibility of writes to that field across threads, not atomicity of compound operations.	java concurrency	
+5cdc5ba97dfd6d4f	Basic (with Why)	Java::Core	Thread-safe replacement for HashMap?	ConcurrentHashMap, with atomic merge and compute per key.	java concurrency	A plain HashMap can corrupt itself under concurrent writes.
+71d461c0ff965535	Basic (with Why)	Java::Core	Safest way to share data between threads?	Do not share mutable data: use immutable objects such as records and List.copyOf.	java concurrency	Then concurrent collections, then locks.
+699bef0f8e2da4f5	Basic (with Why)	Java::Core	Is ExecutorService AutoCloseable?	Yes since JDK 19: close() waits for submitted tasks.	java concurrency	Use it in try-with-resources.
+ee28c7e430513a81	Basic (with Why)	Java::Core	What is ScopedValue (final in JDK 25)?	An immutable value shared with all code a thread calls within a bounded scope.	java concurrency	Like AsyncLocalStorage in Node, replaces many ThreadLocal uses.
+26ad1594f6b78087	Basic (with Why)	Java::Core	Status of StructuredTaskScope in JDK 25?	Still a preview API.	java concurrency	It runs subtasks as a unit and cancels the rest when one fails.
+835338e7d8bcb2dd	Basic (with Why)	Java::Core	Future.get() versus CompletableFuture.join()?	get throws checked exceptions (InterruptedException, ExecutionException), join throws unchecked CompletionException.	java concurrency	
+e2a1d9de27600db2	Basic (with Why)	Java::Core	Standard Maven/Gradle source layout?	src/main/java, src/main/resources, src/test/java, src/test/resources.	java ecosystem	Packages map to folders under src/main/java.
+5a09cde494e5cd1f	Basic (with Why)	Java::Core	Why commit ./mvnw or ./gradlew?	The wrapper downloads the pinned build tool version, so nobody installs it globally.	java ecosystem	
+cc57854db8237e49	Basic (with Why)	Java::Core	What are Maven GAV coordinates?	groupId:artifactId:version, which identify a dependency.	java ecosystem	
+7327a5ca3726df2f	Basic (with Why)	Java::Core	Maven equivalent of devDependencies?	<scope>test</scope> (testImplementation in Gradle).	java ecosystem	
+1f2a5b2f0e6a0a4f	Basic (with Why)	Java::Core	Maven commands for build, test and the dependency tree?	./mvnw package, ./mvnw test, ./mvnw dependency:tree.	java ecosystem	
+baf44404ca63c3a3	Basic (with Why)	Java::Core	Which libraries play the roles of Jest, expect and jest.fn?	JUnit (Jupiter), AssertJ, Mockito.	java ecosystem	
+0dcc28b58d4fe791	Basic (with Why)	Java::Core	JUnit equivalent of test.each?	@ParameterizedTest with a source such as @CsvSource or @ValueSource.	java ecosystem	
+25ee5ffc1967bd7d	Basic (with Why)	Java::Core	Assert that code throws with AssertJ.	assertThatThrownBy(() -> ...).isInstanceOf(X.class).hasMessageContaining("...")	java ecosystem	
+3d14dd1d95f46142	Basic (with Why)	Java::Core	Which date-time API should you use?	java.time: Instant, LocalDate, LocalDateTime, ZonedDateTime, Duration, Period.	java ecosystem	Never java.util.Date or Calendar.
+7748a173bc19a989	Basic (with Why)	Java::Core	Instant versus LocalDateTime?	Instant is a point on the UTC timeline. LocalDateTime has no zone, so it is not a moment.	java ecosystem	Store timestamps as Instant.
+26aa3877e9361867	Basic (with Why)	Java::Core	Read a whole text file in one line.	Files.readString(Path.of("in.txt"))	java ecosystem	java.nio.file.
+828bd1a302215b2d	Basic (with Why)	Java::Core	Which HTTP client ships with the JDK?	java.net.http.HttpClient, sync with send or async with sendAsync.	java ecosystem	
+ab631d6f4eb47f0c	Basic (with Why)	Java::Core	Does the JDK include a JSON parser?	No. Jackson is the de facto standard and Spring Boot's default.	java ecosystem	
+6d48a345f5350e4f	Basic (with Why)	Java::Core	Why log with log.info("User {} created", id) instead of concatenation?	The message is only built if the level is enabled.	java ecosystem	SLF4J facade, Logback implementation in Spring Boot.
+0a2a7ba7d5704782	Basic (with Why)	Java::Core	What is Lombok?	An annotation processor generating getters, constructors and builders.	java ecosystem	Records remove most of the need in new code.
+ceed11d372a86c8a	Basic (with Why)	Java::Core	Math.floorMod(-7, 3) versus -7 % 3?	floorMod gives 2. % gives -1.	java ecosystem	floorMod is never negative for a positive divisor.
+3835bea767680c03	Basic (with Why)	Java::Core	What does Spring Boot add on top of Spring Framework?	Auto-configuration from the classpath, starters, an embedded server and sensible defaults.	java spring	The app runs with java -jar.
+b5f26ed0e2e70d55	Basic (with Why)	Java::Core	What does @SpringBootApplication enable?	Auto-configuration and component scanning of its package and sub-packages, plus configuration.	java spring	Put it in the root package or classes outside will not be found.
+f73c41b394cf5103	Basic (with Why)	Java::Core	Spring equivalent of a NestJS @Injectable provider?	A bean annotated @Service, @Component or @Repository.	java spring	Discovered by component scanning.
+a1cadcef088f1324	Basic (with Why)	Java::Core	Default scope of a Spring bean?	Singleton: one instance shared by every request thread.	java spring	Never keep per-request state in a service field.
+d22f34a1f6974d5b	Basic (with Why)	Java::Core	Why prefer constructor injection over @Autowired fields?	Dependencies are explicit and final, and unit tests can pass mocks to the constructor.	java spring	No annotation is needed with a single constructor.
+734dd4e49fc2009a	Basic (with Why)	Java::Core	How do you declare a bean for a class you do not own?	A @Bean method inside a @Configuration class.	java spring	Like a NestJS factory provider.
+edbf013294abbdc6	Basic (with Why)	Java::Core	Two beans have the same type. How do you pick one?	@Primary on one, or @Qualifier at the injection point.	java spring	
+f941e87f5a6b182d	Basic (with Why)	Java::Core	Annotations for GET /tasks/{id} with a path parameter?	@GetMapping("/{id}") and @PathVariable long id.	java spring	Inside a @RestController with @RequestMapping("/tasks").
+fc6a4e29eb02cfca	Basic (with Why)	Java::Core	What happens to Bean Validation annotations on a request body without @Valid?	They are ignored.	java spring	Like forgetting the NestJS ValidationPipe.
+0d7b949ecf68ca8f	Basic (with Why)	Java::Core	Spring equivalent of a NestJS exception filter?	A @RestControllerAdvice class with @ExceptionHandler methods.	java spring	
+6aeb300d519e4280	Basic (with Why)	Java::Core	What is ProblemDetail?	Spring's type for RFC 9457 error responses (type, title, status, detail).	java spring	
+89d0b4b0ba89aada	Basic (with Why)	Java::Core	Return 201 with a Location header from a controller.	return ResponseEntity.created(uri).body(dto);	java spring	
+39be73594b09c736	Basic (with Why)	Java::Core	Why not return JPA entities from controllers?	It leaks the database model, and lazy relations can fail or explode during JSON serialisation.	java spring	Map to record DTOs.
+174b5bb8f6c40843	Basic (with Why)	Java::Core	Typed alternative to @Value("${...}") for your own settings?	A @ConfigurationProperties record, registered with @ConfigurationPropertiesScan.	java spring	
+40a32b8546f9a3d2	Basic (with Why)	Java::Core	Which environment variable overrides app.tasks.max-open?	APP_TASKS_MAXOPEN (relaxed binding).	java spring	
+8ab97fc5ed747697	Basic (with Why)	Java::Core	How do you enable virtual threads in Spring Boot?	spring.threads.virtual.enabled=true	java spring	Requires Java 21+.
+6ed9f3e17194bc5c	Basic (with Why)	Java::Core	What does Spring Data generate from findByDoneFalse()?	The repository implementation and the query, derived from the method name.	java spring	
+dcd2fa18b11380e2	Basic (with Why)	Java::Core	Why do JPA entities need a no-argument constructor?	Hibernate instantiates them by reflection before filling the fields.	java spring	It can be protected.
+a7b1ca0737d8ff04	Basic (with Why)	Java::Core	Why can @Transactional on a method be ignored?	It works through a proxy, so a call from another method of the same class bypasses it.	java spring	Self-invocation.
+4c34e0a58e17e79a	Basic (with Why)	Java::Core	What is the N+1 query problem?	Loading N entities, then one more query per entity to load a lazy relation.	java spring	Fix with a join fetch or an entity graph.
+f32a94d1d4349a40	Basic (with Why)	Java::Core	What is dirty checking?	Inside a transaction, changes to a loaded entity are saved at commit without calling save.	java spring	
+10df438e12236df3	Cloze	Java::Core	Test slices: {{c1::@WebMvcTest}} loads the web layer, {{c2::@DataJpaTest}} the JPA layer, {{c3::@SpringBootTest}} the whole application.	Use the narrowest one.	java spring	
+e7b66641781b853a	Basic (with Why)	Java::Core	What replaced @MockBean in recent Spring versions?	@MockitoBean.	java spring	Replaces a bean in the test context with a Mockito mock.
+e3c23a6ba5e43203	Basic (with Why)	Java::Core	What is MockMvcTester?	The AssertJ-based API to test MVC controllers without starting a server.	java spring	
+4aa5f50eb0ee9145	Basic (with Why)	Java::Core	Which starter replaces spring-boot-starter-web in Spring Boot 4?	spring-boot-starter-webmvc.	java spring	Boot 4 split starters into modules, each with a -test starter.
+ccfe8effaf451764	Basic (with Why)	Java::Core	Default JSON library in Spring Boot 4?	Jackson 3.	java spring	Jackson 2 support is deprecated.
+20180a94f0dbc070	Basic (with Why)	Java::Core	Declarative HTTP client in Spring?	An interface annotated with @HttpExchange / @GetExchange, registered with @ImportHttpServices.	java spring	Backed by RestClient.
+0f4e38c0e9724336	Basic (with Why)	Java::Core	What does Actuator provide?	Operational endpoints such as /actuator/health, info and metrics.	java spring	Only health is exposed over HTTP by default.
+e1ec97702f98e19e	Basic (with Why)	Java::Core	Your HashMap iteration order changed between runs. Why?	HashMap has no defined order. Use LinkedHashMap.	java pitfalls	
+ec71db26a1f8cc11	Basic (with Why)	Java::Core	A cast compiled but failed at runtime. Which exception?	ClassCastException.	java pitfalls	Unlike TS as, a Java cast is checked.
+d0d103fb6d56f8ec	Basic (with Why)	Java::Core	Comparing two enum values: == or equals?	== is correct and null-safe for enums.	java pitfalls	Each constant is a singleton.
