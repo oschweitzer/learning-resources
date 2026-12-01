@@ -35,7 +35,7 @@ Duration and price are on the exam page and depend on your country, so check the
 
 The plan has 15 sessions of 60 to 90 minutes, five per week over three weeks. If you want to go faster, do two sessions a day and finish in about ten days.
 
-Each session follows the same loop. Read the Microsoft Learn module, tick the objectives you can explain out loud without notes, then study the Anki cards for that section the same day. The hands-on part is optional but it makes resource groups, locks and policies stick much better than reading.
+Each session follows the same loop. Read the matching lesson of the [course](course/README.md) (or the Microsoft Learn module), tick the objectives you can explain out loud without notes, then study the Anki cards for that section the same day. The hands-on part is optional but it makes resource groups, locks and policies stick much better than reading.
 
 For Anki, import the whole deck once (see [`anki/README.md`](anki/README.md)). Then, each session, build a filtered deck for the section you just covered: *Tools > Create Filtered Deck*, search `deck:Azure::AZ-900 tag:storage is:new` (swap `storage` for the session's tag), and study it. After that, normal reviews take over.
 
@@ -109,7 +109,7 @@ Hands-on: create a resource group, create a storage account inside it, add a tag
 
 ### Session 6: compute and application hosting
 
-Module: [Describe Azure compute and networking services](https://learn.microsoft.com/training/modules/describe-azure-compute-networking-services/), compute units. Anki tag `compute-networking`.
+Module: [Describe Azure compute services](https://learn.microsoft.com/training/modules/describe-azure-compute-networking-services/). Anki tag `compute-networking`.
 
 - [ ] Compare compute types, including containers, virtual machines, and functions
 - [ ] Describe virtual machine options, including Azure virtual machines, Azure Virtual Machine Scale Sets, availability sets, and Azure Virtual Desktop
@@ -122,7 +122,7 @@ Hands-on: start the "Create a virtual machine" wizard in the portal without depl
 
 ### Session 7: networking
 
-Same module, networking units. Anki tag `compute-networking`.
+Module: [Describe Azure networking services](https://learn.microsoft.com/training/modules/describe-azure-networking-services/). Anki tag `compute-networking`.
 
 - [ ] Describe virtual networking, including the purpose of Azure virtual networks, subnets, peering, Azure DNS, Azure VPN Gateway, and ExpressRoute
 - [ ] Define public and private endpoints
