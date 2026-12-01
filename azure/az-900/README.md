@@ -10,6 +10,7 @@ source: microsoft-learn
 Study plan and Anki cards for the AZ-900 exam, based on the official study guide (skills measured as of 20 July 2026).
 
 - [[study-plan]] has 15 sessions over three weeks, with every exam objective as a checkbox, the matching Microsoft Learn module, optional hands-on labs and a list of traps for someone coming from AWS.
+- [Course](course/README.md): eleven lessons, one per Microsoft Learn module, written from current Microsoft documentation.
 - Anki deck: [`anki/azure-az-900.tsv`](anki/azure-az-900.tsv), 205 cards (see [`anki/README.md`](anki/README.md)).
 
 | Domain | Weight |
